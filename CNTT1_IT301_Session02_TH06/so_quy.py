@@ -66,11 +66,11 @@ def add_tx(book, kind_text, amount_text):
     "Không đủ tiền trong quỹ: số dư <tiền>" (khi CHI lớn hơn số dư)."""
     current_balance = running_balances(book)[-1]
     if not( kind_text=="THU" or kind_text=="CHI"):
-        print("Loại giao dịch phải là THU hoặc CHI")
+        raise ValueError("Loại giao dịch phải là THU hoặc CHI")
     elif not(amount_text.isdigit()) or int(amount_text) <= 0:
-        print("Số tiền phải là số nguyên dương")
+        raise ValueError("Số tiền phải là số nguyên dương")
     elif int(amount_text) > current_balance:
-        print(f"Không đủ tiền trong quỹ: số dư {current_balance}")
+        raise ValueError(f"Không đủ tiền trong quỹ: số dư {current_balance}")
     else:
         new_book = [next_code(book),kind_text,int(amount_text)]
         book.append(new_book)

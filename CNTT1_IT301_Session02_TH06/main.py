@@ -55,7 +55,10 @@ def add_menu(book):
     """Chức năng 2: hỏi loại và số tiền; in mã mới và số dư hoặc "Lỗi: <thông báo>"."""
     kind = input("Loại THU(CHI): ").strip().upper()
     amount = input("Số tiền: ").strip()
-    print(format_tx(add_tx(book,kind,amount)))
+    try:
+        print(format_tx(add_tx(book,kind,amount)))
+    except ValueError as b:
+        print(f"Lỗi: {b}")
 
 
 def report_menu(book):
