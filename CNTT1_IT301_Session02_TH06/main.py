@@ -22,7 +22,7 @@ def format_tx(tx):
 
 def view_menu(book):
     if len(book)==0:
-        print("Sổ quỹ trống")
+        raise ValueError("Sổ quỹ trống")
     """Chức năng 1, menu phụ: 1 toàn bộ kèm số dư sau mỗi giao dịch; 2 k giao dịch gần nhất (mới nhất trước)."""
     while True:
             choice = str(input("""1. toàn bộ kèm số dư sau mỗi giao dịch
@@ -63,7 +63,7 @@ def add_menu(book):
 
 def report_menu(book):
     if len(book)==0:
-        print("Sổ quỹ trống")
+        raise ValueError("Sổ quỹ trống")
     """Chức năng 3, menu phụ: 1 tổng thu, tổng chi, số dư; 2 top 3 khoản chi lớn nhất."""
     while True:
         choice = str(input("""1. Tổng thu
