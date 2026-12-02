@@ -44,8 +44,7 @@ def running_balances(book):
     không tính lại từ đầu cho mỗi dòng."""
     balance = OPENING
     result = []
-    sorted_list = sorted(book,key=lambda x:x[0],reverse=True)
-    for i in sorted_list:
+    for i in book:
         if i[1]=="THU":
             balance+=i[2]
             result.append(balance)

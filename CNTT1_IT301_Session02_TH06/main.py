@@ -21,9 +21,35 @@ def format_tx(tx):
 
 
 def view_menu(book):
+    if len(book)==0:
+        print("Sổ quỹ trống")
     """Chức năng 1, menu phụ: 1 toàn bộ kèm số dư sau mỗi giao dịch; 2 k giao dịch gần nhất (mới nhất trước)."""
-    print(running_balances(book))
-
+    while True:
+            choice = str(input("""1. toàn bộ kèm số dư sau mỗi giao dịch
+2. k giao dịch gần nhất
+3. Quay lai menu chinh
+lua chon cua ban: """)).strip()
+            if not (choice.isdigit()):
+                print("Can phai chon so nguyen tu 1 den 3")
+            decision = int(choice)
+            match decision:
+                case 1:
+                    for i in range(len(book)):
+                        print(f"{format_tx(book[i])}"+f" So du: {running_balances(book)[i]:,}đ")
+                case 2:
+                    k = input("Nhap so k: ").strip()
+                    if not(k.isdigit()) or k=="" or int(k)<=0:
+                        print("k can la mot so nguyen duong")
+                    num = int(k)
+                    if num > len(book):
+                        print(f"k can nam trong khoang tu 1 den {len(book)}")
+                    lst = sorted(book, key = lambda x:x[0],reverse=True)
+                    print(lst[:num])
+                case 3:
+                    print("Dang quay lai menu chinh")
+                    break
+                case _:
+                    print("Can phai chon so nguyen tu 1 den 3")
 
 def add_menu(book):
     """Chức năng 2: hỏi loại và số tiền; in mã mới và số dư hoặc "Lỗi: <thông báo>"."""
@@ -33,6 +59,8 @@ def add_menu(book):
 
 
 def report_menu(book):
+    if len(book)==0:
+        print("Sổ quỹ trống")
     """Chức năng 3, menu phụ: 1 tổng thu, tổng chi, số dư; 2 top 3 khoản chi lớn nhất."""
     while True:
         choice = str(input("""1. Tổng thu
@@ -40,8 +68,7 @@ def report_menu(book):
 3. Số dư 
 4. Top 3 khoản chi lớn nhất
 5. Quay lai menu chinh
-lua chon cua ban: 
-        """)).strip()
+lua chon cua ban: """)).strip()
         if not (choice.isdigit()):
             print("Can phai chon so nguyen tu 1 den 5")
         decision = int(choice)
@@ -62,7 +89,13 @@ lua chon cua ban:
 
 def benchmark_menu():
     """Chức năng 4: in bảng thời gian tính số dư và kích thước list sổ với n = 20.000, 40.000, 80.000."""
-    benchmark([20.000, 40.000, 80.000])
+    rows = benchmark([20000, 40000, 80000])
+    print(f"{'n':>10} | {'Thời gian (ms)':>16} | {'Kích thước (byte)':>18}")
+    print("-" * 50)
+    for n, ms, byte_size in rows:
+        n_str = f"{n:,}".replace(",", ".")
+        byte_str = f"{byte_size:,}".replace(",", ".")
+        print(f"{n_str:>10} | {ms:>16.4f} | {byte_str:>18}")
 
 
 def main():
@@ -75,11 +108,11 @@ def main():
         decision = int(choice)
         match decision:
             case 1:
-                view_menu(SAMPLE_BOOK)
+                view_menu(make_book())
             case 2:
-                add_menu(SAMPLE_BOOK)
+                add_menu(make_book())
             case 3:
-                report_menu(SAMPLE_BOOK)
+                report_menu(make_book())
             case 4:
                 benchmark_menu()
             case 5:
