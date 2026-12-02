@@ -1,0 +1,94 @@
+"""Chương trình menu dòng lệnh sổ quỹ Circle K. Chạy: python main.py"""
+from so_quy import make_book, money, balance, running_balances, add_tx, totals, top_expenses, benchmark,SAMPLE_BOOK
+
+SIZES = (20000, 40000, 80000)
+
+
+def show_menu():
+    """Có sẵn. In menu chính."""
+    print()
+    print("===== CIRCLE K LÊ LỢI - SỔ QUỸ TRONG CA =====")
+    print("1. Xem sổ quỹ")
+    print("2. Ghi giao dịch")
+    print("3. Báo cáo")
+    print("4. Đo hiệu năng")
+    print("5. Thoát")
+
+
+def format_tx(tx):
+    """Một dòng giao dịch: "GD001 | THU | 450.000đ"."""
+    return f"{tx[0]} | {tx[1]} | {tx[2]:,}đ"
+
+
+def view_menu(book):
+    """Chức năng 1, menu phụ: 1 toàn bộ kèm số dư sau mỗi giao dịch; 2 k giao dịch gần nhất (mới nhất trước)."""
+    print(running_balances(book))
+
+
+def add_menu(book):
+    """Chức năng 2: hỏi loại và số tiền; in mã mới và số dư hoặc "Lỗi: <thông báo>"."""
+    kind = input("Loại THU(CHI): ").strip().upper()
+    amount = input("Số tiền: ").strip()
+    print(format_tx(add_tx(book,kind,amount)))
+
+
+def report_menu(book):
+    """Chức năng 3, menu phụ: 1 tổng thu, tổng chi, số dư; 2 top 3 khoản chi lớn nhất."""
+    while True:
+        choice = str(input("""1. Tổng thu
+2. Tổng chi
+3. Số dư 
+4. Top 3 khoản chi lớn nhất
+5. Quay lai menu chinh
+lua chon cua ban: 
+        """)).strip()
+        if not (choice.isdigit()):
+            print("Can phai chon so nguyen tu 1 den 5")
+        decision = int(choice)
+        match decision:
+            case 1:
+                print(f"Tong thu: {totals(book)["total_income"]}")
+            case 2:
+                print(f"Tong chi: {totals(book)["total_outcome"]}")
+            case 3:
+                print(f"So du: {totals(book)["final_balance"]}")
+            case 4:
+                print(f"Top 3 khoan chi lon nhat: {top_expenses(book,3)}")
+            case 5:
+                print("Dang quay lai menu chinh")
+                break
+            case _:
+                print("Can phai chon so nguyen tu 1 den 5")
+
+def benchmark_menu():
+    """Chức năng 4: in bảng thời gian tính số dư và kích thước list sổ với n = 20.000, 40.000, 80.000."""
+    benchmark([20.000, 40.000, 80.000])
+
+
+def main():
+    """Vòng lặp menu: đọc lựa chọn 1-5; lựa chọn sai in thông báo và hỏi lại."""
+    while True:
+        show_menu()
+        choice = str(input("Choice: ")).strip()
+        if not (choice.isdigit()):
+            print("Can phai chon so nguyen tu 1 den 5")
+        decision = int(choice)
+        match decision:
+            case 1:
+                view_menu(SAMPLE_BOOK)
+            case 2:
+                add_menu(SAMPLE_BOOK)
+            case 3:
+                report_menu(SAMPLE_BOOK)
+            case 4:
+                benchmark_menu()
+            case 5:
+                print("Thanks for using")
+                break
+            case _:
+                print("Can phai chon so nguyen tu 1 den 5")
+
+
+
+if __name__ == "__main__":
+    main()
